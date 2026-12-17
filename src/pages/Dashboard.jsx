@@ -31,7 +31,7 @@ export default function Dashboard() {
             {stats.map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-lg border bg-card p-6 text-card-foreground shadow-sm"
+                className="rounded-lg border bg-card p-6 text-card-foreground shadow-xs"
               >
                 <p className="text-sm text-muted-foreground">{stat.label}</p>
                 <p className="mt-2 text-3xl font-bold">{stat.value}</p>
@@ -45,7 +45,7 @@ export default function Dashboard() {
         </Tabs.Content>
 
         <Tabs.Content value="notifications" className="mt-6">
-          <div className="rounded-lg border bg-card p-6 text-card-foreground shadow-sm">
+          <div className="rounded-lg border bg-card p-6 text-card-foreground shadow-xs">
             <h3 className="text-lg font-semibold">Notifications</h3>
             <p className="mt-2 text-muted-foreground">
               Configure how you receive notifications.
@@ -67,7 +67,7 @@ function SettingsPanel() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border bg-card p-6 text-card-foreground shadow-sm">
+      <div className="rounded-lg border bg-card p-6 text-card-foreground shadow-xs">
         <h3 className="text-lg font-semibold">Profile Settings</h3>
         <p className="mt-1 text-sm text-muted-foreground">
           Update your personal information.
@@ -78,7 +78,7 @@ function SettingsPanel() {
             <input
               type="text"
               defaultValue="John Doe"
-              className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
             />
           </div>
           <div>
@@ -86,16 +86,16 @@ function SettingsPanel() {
             <input
               type="email"
               defaultValue="john@example.com"
-              className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring"
+              className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
             />
           </div>
         </div>
-        <button className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90">
+        <button className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90">
           Save Changes
         </button>
       </div>
 
-      <div className="rounded-lg border bg-card p-6 text-card-foreground shadow-sm">
+      <div className="rounded-lg border bg-card p-6 text-card-foreground shadow-xs">
         <h3 className="text-lg font-semibold">Danger Zone</h3>
         <p className="mt-1 text-sm text-muted-foreground">
           Irreversible actions for your account.
@@ -125,7 +125,7 @@ function SettingsPanel() {
                 </Dialog.Close>
                 <button
                   onClick={() => setDialogOpen(false)}
-                  className="inline-flex h-9 items-center rounded-md bg-destructive px-4 text-sm font-medium text-destructive-foreground shadow transition-colors hover:bg-destructive/90"
+                  className="inline-flex h-9 items-center rounded-md bg-destructive px-4 text-sm font-medium text-destructive-foreground shadow-sm transition-colors hover:bg-destructive/90"
                 >
                   Delete
                 </button>
@@ -154,7 +154,7 @@ function NotificationToggle({ id, label, description, defaultChecked }) {
         onCheckedChange={setEnabled}
         className="relative h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-muted transition-colors data-[state=checked]:bg-primary"
       >
-        <Switch.Thumb className="block h-5 w-5 translate-x-0 rounded-full bg-background shadow-sm ring-0 transition-transform data-[state=checked]:translate-x-5" />
+        <Switch.Thumb className="block h-5 w-5 translate-x-0 rounded-full bg-background shadow-xs ring-0 transition-transform data-[state=checked]:translate-x-5" />
       </Switch.Root>
     </div>
   );

@@ -110,13 +110,13 @@ export default function Carousel({
       onTouchEnd={handleTouchEnd}
     >
       <div
-        className="flex transition-transform duration-[400ms] ease-in-out"
+        className="flex transition-transform duration-400 ease-in-out"
         style={{ transform: `translateX(-${current * (100 / slidesToShow)}%)` }}
       >
         {slides.map((slide, index) => (
           <div
             key={index}
-            className="flex-shrink-0"
+            className="shrink-0"
             style={{ width: `${100 / slidesToShow}%` }}
             role="group"
             aria-roledescription="slide"
@@ -132,7 +132,7 @@ export default function Carousel({
         <>
           <button
             onClick={prev}
-            className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-background/70 text-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-background/90 focus:outline-none focus:ring-2 focus:ring-ring"
+            className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-background/70 text-foreground shadow-md backdrop-blur-xs transition-colors hover:bg-background/90 focus:outline-hidden focus:ring-2 focus:ring-ring"
             aria-label="Previous slide"
           >
             <svg width="18" height="18" viewBox="0 0 15 15" fill="none">
@@ -147,7 +147,7 @@ export default function Carousel({
           </button>
           <button
             onClick={next}
-            className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-background/70 text-foreground shadow-md backdrop-blur-sm transition-colors hover:bg-background/90 focus:outline-none focus:ring-2 focus:ring-ring"
+            className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-9 w-9 items-center justify-center rounded-full bg-background/70 text-foreground shadow-md backdrop-blur-xs transition-colors hover:bg-background/90 focus:outline-hidden focus:ring-2 focus:ring-ring"
             aria-label="Next slide"
           >
             <svg width="18" height="18" viewBox="0 0 15 15" fill="none">
@@ -173,7 +173,7 @@ export default function Carousel({
             <button
               key={index}
               onClick={() => goTo(index)}
-              className={`h-2 rounded-full transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring ${
+              className={`h-2 rounded-full transition-all duration-300 focus:outline-hidden focus:ring-2 focus:ring-ring ${
                 index === current
                   ? "w-6 bg-primary"
                   : "w-2 bg-foreground/30 hover:bg-foreground/50"

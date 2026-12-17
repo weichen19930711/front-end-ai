@@ -121,7 +121,7 @@ export default function Countries() {
 
       <form
         onSubmit={handleSubmit}
-        className="mt-8 space-y-4 rounded-lg border bg-card p-6 text-card-foreground shadow-sm"
+        className="mt-8 space-y-4 rounded-lg border bg-card p-6 text-card-foreground shadow-xs"
       >
         <div>
           <label htmlFor="name" className="text-sm font-medium">
@@ -133,7 +133,7 @@ export default function Countries() {
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="e.g. China"
-            className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring"
+            className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
           />
         </div>
 
@@ -145,7 +145,7 @@ export default function Countries() {
             id="continent"
             value={continent}
             onChange={(event) => setContinent(event.target.value)}
-            className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring"
+            className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
           >
             {CONTINENTS.map((value) => (
               <option key={value} value={value}>
@@ -170,7 +170,7 @@ export default function Countries() {
             onCheckedChange={setIsDeveloped}
             className="relative h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-muted transition-colors data-[state=checked]:bg-primary"
           >
-            <Switch.Thumb className="block h-5 w-5 translate-x-0 rounded-full bg-background shadow-sm ring-0 transition-transform data-[state=checked]:translate-x-5" />
+            <Switch.Thumb className="block h-5 w-5 translate-x-0 rounded-full bg-background shadow-xs ring-0 transition-transform data-[state=checked]:translate-x-5" />
           </Switch.Root>
         </div>
 
@@ -184,7 +184,7 @@ export default function Countries() {
             type="file"
             accept="image/*"
             onChange={(event) => setFlagFile(event.target.files?.[0] ?? null)}
-            className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring file:mr-3 file:rounded file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-sm file:font-medium"
+            className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring file:mr-3 file:rounded file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-sm file:font-medium"
           />
         </div>
 
@@ -202,7 +202,7 @@ export default function Countries() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex h-10 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 disabled:opacity-50"
+          className="inline-flex h-10 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:opacity-50"
         >
           {submitting ? "Adding…" : "Add Country"}
         </button>
@@ -215,7 +215,7 @@ export default function Countries() {
             No countries yet.
           </p>
         ) : (
-          <ul className="mt-4 divide-y rounded-lg border bg-card text-card-foreground shadow-sm">
+          <ul className="mt-4 divide-y rounded-lg border bg-card text-card-foreground shadow-xs">
             {countries.map((country) => (
               <li
                 key={country.id}

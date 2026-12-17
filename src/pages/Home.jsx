@@ -6,7 +6,7 @@ export default function Home() {
     <div className="flex flex-1 flex-col items-center justify-center px-4 text-center">
       <h1 className="max-w-2xl text-5xl font-extrabold tracking-tight sm:text-6xl">
         Build modern interfaces with{" "}
-        <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
+        <span className="bg-linear-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
           Radix UI
         </span>
       </h1>
@@ -17,7 +17,7 @@ export default function Home() {
       <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
         <Link
           to="/dashboard"
-          className="inline-flex h-11 items-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90"
+          className="inline-flex h-11 items-center rounded-md bg-primary px-8 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
         >
           Get Started
         </Link>

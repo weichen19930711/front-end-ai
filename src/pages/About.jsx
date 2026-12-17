@@ -13,7 +13,7 @@ export default function About() {
         {features.map((feature) => (
           <div
             key={feature.title}
-            className="rounded-lg border bg-card p-6 text-card-foreground shadow-sm"
+            className="rounded-lg border bg-card p-6 text-card-foreground shadow-xs"
           >
             <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-md bg-primary/10 text-primary">
               {feature.icon}

@@ -23,7 +23,7 @@ export default function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <nav className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/60">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/" className="flex items-center gap-2 text-xl font-bold text-primary">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -47,7 +47,7 @@ export default function Navbar() {
         <div className="flex items-center gap-4">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="outline-none">
+              <button className="outline-hidden">
                 <Avatar className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
                   <AvatarImage src="" alt="User" />
                   <AvatarFallback className="flex h-full w-full items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
@@ -64,14 +64,14 @@ export default function Navbar() {
                 My Account
               </DropdownMenuLabel>
               <DropdownMenuSeparator className="-mx-1 my-1 h-px bg-muted" />
-              <DropdownMenuItem className="cursor-pointer rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground">
+              <DropdownMenuItem className="cursor-pointer rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground">
                 Profile
               </DropdownMenuItem>
-              <DropdownMenuItem className="cursor-pointer rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground">
+              <DropdownMenuItem className="cursor-pointer rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground">
                 Settings
               </DropdownMenuItem>
               <DropdownMenuSeparator className="-mx-1 my-1 h-px bg-muted" />
-              <DropdownMenuItem className="cursor-pointer rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground">
+              <DropdownMenuItem className="cursor-pointer rounded-sm px-2 py-1.5 text-sm outline-hidden transition-colors hover:bg-accent hover:text-accent-foreground">
                 Log out
               </DropdownMenuItem>
             </DropdownMenuContent>

@@ -99,7 +99,7 @@ export default function AddUser() {
 
       <form
         onSubmit={handleSubmit}
-        className="mt-8 rounded-lg border bg-card p-6 text-card-foreground shadow-sm"
+        className="mt-8 rounded-lg border bg-card p-6 text-card-foreground shadow-xs"
       >
         <label htmlFor="username" className="text-sm font-medium">
           Username
@@ -110,7 +110,7 @@ export default function AddUser() {
           value={username}
           onChange={(event) => setUsername(event.target.value)}
           placeholder="e.g. alice"
-          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring"
+          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
         />
 
         <label htmlFor="gender" className="mt-4 block text-sm font-medium">
@@ -120,7 +120,7 @@ export default function AddUser() {
           id="gender"
           value={gender}
           onChange={(event) => setGender(event.target.value)}
-          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring"
+          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
         >
           <option value="">Not specified</option>
           <option value="male">Male</option>
@@ -136,7 +136,7 @@ export default function AddUser() {
           type="month"
           value={birthMonth}
           onChange={(event) => setBirthMonth(event.target.value)}
-          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring"
+          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
         />
 
         <label htmlFor="hometown" className="mt-4 block text-sm font-medium">
@@ -148,7 +148,7 @@ export default function AddUser() {
           value={hometown}
           onChange={(event) => setHometown(event.target.value)}
           placeholder="e.g. Hangzhou"
-          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring"
+          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
         />
 
         <label htmlFor="country" className="mt-4 block text-sm font-medium">
@@ -158,7 +158,7 @@ export default function AddUser() {
           id="country"
           value={countryId}
           onChange={(event) => setCountryId(event.target.value)}
-          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-sm outline-none focus:ring-2 focus:ring-ring"
+          className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
         >
           <option value="">No country</option>
           {countries.map((country) => (
@@ -184,7 +184,7 @@ export default function AddUser() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 disabled:opacity-50"
+          className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:opacity-50"
         >
           {submitting ? "Adding…" : "Add User"}
         </button>
@@ -197,7 +197,7 @@ export default function AddUser() {
             No users yet.
           </p>
         ) : (
-          <ul className="mt-4 divide-y rounded-lg border bg-card text-card-foreground shadow-sm">
+          <ul className="mt-4 divide-y rounded-lg border bg-card text-card-foreground shadow-xs">
             {users.map((user) => (
               <li
                 key={user.id}
