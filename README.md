@@ -9,4 +9,4 @@ Currently, two official plugins are available:
 
 # LLM提供商
 
-# AI 编码代理1
+# AI 编码代理

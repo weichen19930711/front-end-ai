@@ -3,6 +3,9 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Dashboard from "./pages/Dashboard";
+import AddUser from "./pages/AddUser";
+import Countries from "./pages/Countries";
+import CountryShowcase from "./pages/CountryShowcase";
 
 export default function App() {
   return (
@@ -13,6 +16,9 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/users/new" element={<AddUser />} />
+          <Route path="/countries" element={<Countries />} />
+          <Route path="/countries/showcase" element={<CountryShowcase />} />
         </Routes>
       </div>
     </BrowserRouter>
