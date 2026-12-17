@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import AddUser from "./pages/AddUser";
 import Countries from "./pages/Countries";
 import CountryShowcase from "./pages/CountryShowcase";
+import Components from "./pages/Components";
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="/users/new" element={<AddUser />} />
           <Route path="/countries" element={<Countries />} />
           <Route path="/countries/showcase" element={<CountryShowcase />} />
+          <Route path="/ui" element={<Components />} />
         </Routes>
       </div>
     </BrowserRouter>

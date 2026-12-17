@@ -20,6 +20,7 @@ export default function Navbar() {
     { to: "/users/new", label: "Add User" },
     { to: "/countries", label: "Countries" },
     { to: "/countries/showcase", label: "Showcase" },
+    { to: "/ui", label: "Components" },
   ];
 
   return (
