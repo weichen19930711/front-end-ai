@@ -1,32 +1,111 @@
 import { useState } from "react";
-import * as Tabs from "@radix-ui/react-tabs";
-import * as Dialog from "@radix-ui/react-dialog";
-import * as Switch from "@radix-ui/react-switch";
-import * as Label from "@radix-ui/react-label";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+
+
+// import {
+//   Card,
+//   CardContent,
+//   CardDescription,
+//   // CardFooter,
+//   CardHeader,
+//   CardTitle,
+// } from "@/components/ui/card";
+
+// function TabsDemo() {
+//   return (
+//     <Tabs defaultValue="overview" className="w-100">
+//       <TabsList>
+//         <TabsTrigger value="overview">Overview</TabsTrigger>
+//         <TabsTrigger value="analytics">Analytics</TabsTrigger>
+//         <TabsTrigger value="reports">Reports</TabsTrigger>
+//         <TabsTrigger value="settings">Settings</TabsTrigger>
+//       </TabsList>
+//       <TabsContent value="overview">
+//         <Card>
+//           <CardHeader>
+//             <CardTitle>Overview</CardTitle>
+//             <CardDescription>
+//               View your key metrics and recent project activity. Track progress
+//               across all your active projects.
+//             </CardDescription>
+//           </CardHeader>
+//           <CardContent className="text-sm text-muted-foreground">
+//             You have 12 active projects and 3 pending tasks.
+//           </CardContent>
+//         </Card>
+//       </TabsContent>
+//       <TabsContent value="analytics">
+//         <Card>
+//           <CardHeader>
+//             <CardTitle>Analytics</CardTitle>
+//             <CardDescription>
+//               Track performance and user engagement metrics. Monitor trends and
+//               identify growth opportunities.
+//             </CardDescription>
+//           </CardHeader>
+//           <CardContent className="text-sm text-muted-foreground">
+//             Page views are up 25% compared to last month.
+//           </CardContent>
+//         </Card>
+//       </TabsContent>
+//       <TabsContent value="reports">
+//         <Card>
+//           <CardHeader>
+//             <CardTitle>Reports</CardTitle>
+//             <CardDescription>
+//               Generate and download your detailed reports. Export data in
+//               multiple formats for analysis.
+//             </CardDescription>
+//           </CardHeader>
+//           <CardContent className="text-sm text-muted-foreground">
+//             You have 5 reports ready and available to export.
+//           </CardContent>
+//         </Card>
+//       </TabsContent>
+//       <TabsContent value="settings">
+//         <Card>
+//           <CardHeader>
+//             <CardTitle>Settings</CardTitle>
+//             <CardDescription>
+//               Manage your account preferences and options. Customize your
+//               experience to fit your needs.
+//             </CardDescription>
+//           </CardHeader>
+//           <CardContent className="text-sm text-muted-foreground">
+//             Configure notifications, security, and themes.
+//           </CardContent>
+//         </Card>
+//       </TabsContent>
+//     </Tabs>
+//   )
+// }
 
 export default function Dashboard() {
   return (
     <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
       <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+      {/* <TabsDemo /> */}
       <p className="mt-2 text-muted-foreground">
         Manage your settings and preferences.
       </p>
 
-      <Tabs.Root defaultValue="overview" className="mt-8">
-        <Tabs.List className="flex border-b" aria-label="Dashboard sections">
+      <Tabs defaultValue="overview" className="mt-8">
+        <TabsList variant="line" className="w-full justify-start" aria-label="Dashboard sections">
           {tabs.map((tab) => (
-            <Tabs.Trigger
+            <TabsTrigger
               key={tab.value}
               value={tab.value}
-              className="group relative -mb-px px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:text-primary"
+              className="px-4 py-3 data-active:text-primary after:bg-primary"
             >
               {tab.label}
-              <span className="absolute inset-x-0 bottom-0 h-0.5 bg-primary opacity-0 transition-opacity group-data-[state=active]:opacity-100" />
-            </Tabs.Trigger>
+            </TabsTrigger>
           ))}
-        </Tabs.List>
+        </TabsList>
 
-        <Tabs.Content value="overview" className="mt-6">
+        <TabsContent value="overview" className="mt-6">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {stats.map((stat) => (
               <div
@@ -38,13 +117,13 @@ export default function Dashboard() {
               </div>
             ))}
           </div>
-        </Tabs.Content>
+        </TabsContent>
 
-        <Tabs.Content value="settings" className="mt-6">
+        <TabsContent value="settings" className="mt-6">
           <SettingsPanel />
-        </Tabs.Content>
+        </TabsContent>
 
-        <Tabs.Content value="notifications" className="mt-6">
+        <TabsContent value="notifications" className="mt-6">
           <div className="rounded-lg border bg-card p-6 text-card-foreground shadow-xs">
             <h3 className="text-lg font-semibold">Notifications</h3>
             <p className="mt-2 text-muted-foreground">
@@ -56,8 +135,8 @@ export default function Dashboard() {
               ))}
             </div>
           </div>
-        </Tabs.Content>
-      </Tabs.Root>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
@@ -101,38 +180,39 @@ function SettingsPanel() {
           Irreversible actions for your account.
         </p>
 
-        <Dialog.Root open={dialogOpen} onOpenChange={setDialogOpen}>
-          <Dialog.Trigger asChild>
-            <button className="mt-4 inline-flex h-10 items-center rounded-md border border-destructive px-6 text-sm font-medium text-destructive transition-colors hover:bg-destructive hover:text-destructive-foreground">
-              Delete Account
-            </button>
-          </Dialog.Trigger>
-          <Dialog.Portal>
-            <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 data-[state=open]:animate-in data-[state=closed]:animate-out" />
-            <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-background p-6 shadow-lg">
-              <Dialog.Title className="text-lg font-semibold">
-                Are you absolutely sure?
-              </Dialog.Title>
-              <Dialog.Description className="mt-2 text-sm text-muted-foreground">
-                This action cannot be undone. This will permanently delete your
-                account and remove your data from our servers.
-              </Dialog.Description>
-              <div className="mt-6 flex justify-end gap-3">
-                <Dialog.Close asChild>
+        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+          <DialogTrigger
+            render={
+              <button className="mt-4 inline-flex h-10 items-center rounded-md border border-destructive px-6 text-sm font-medium text-destructive transition-colors hover:bg-destructive hover:text-destructive-foreground">
+                Delete Account
+              </button>
+            }
+          />
+          <DialogContent showCloseButton={false}>
+            <DialogTitle className="text-lg font-semibold">
+              Are you absolutely sure?
+            </DialogTitle>
+            <DialogDescription className="mt-2 text-sm text-muted-foreground">
+              This action cannot be undone. This will permanently delete your
+              account and remove your data from our servers.
+            </DialogDescription>
+            <div className="mt-6 flex justify-end gap-3">
+              <DialogClose
+                render={
                   <button className="inline-flex h-9 items-center rounded-md border px-4 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground">
                     Cancel
                   </button>
-                </Dialog.Close>
-                <button
-                  onClick={() => setDialogOpen(false)}
-                  className="inline-flex h-9 items-center rounded-md bg-destructive px-4 text-sm font-medium text-destructive-foreground shadow-sm transition-colors hover:bg-destructive/90"
-                >
-                  Delete
-                </button>
-              </div>
-            </Dialog.Content>
-          </Dialog.Portal>
-        </Dialog.Root>
+                }
+              />
+              <button
+                onClick={() => setDialogOpen(false)}
+                className="inline-flex h-9 items-center rounded-md bg-destructive px-4 text-sm font-medium text-destructive-foreground shadow-sm transition-colors hover:bg-destructive/90"
+              >
+                Delete
+              </button>
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );
@@ -143,19 +223,12 @@ function NotificationToggle({ id, label, description, defaultChecked }) {
   return (
     <div className="flex items-center justify-between">
       <div>
-        <Label.Root htmlFor={id} className="text-sm font-medium">
+        <Label htmlFor={id} className="text-sm font-medium">
           {label}
-        </Label.Root>
+        </Label>
         <p className="text-sm text-muted-foreground">{description}</p>
       </div>
-      <Switch.Root
-        id={id}
-        checked={enabled}
-        onCheckedChange={setEnabled}
-        className="relative h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-muted transition-colors data-[state=checked]:bg-primary"
-      >
-        <Switch.Thumb className="block h-5 w-5 translate-x-0 rounded-full bg-background shadow-xs ring-0 transition-transform data-[state=checked]:translate-x-5" />
-      </Switch.Root>
+      <Switch id={id} checked={enabled} onCheckedChange={setEnabled} />
     </div>
   );
 }

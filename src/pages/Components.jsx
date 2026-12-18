@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { DatePicker } from "@/components/ui/date-picker";
 import {
   Card,
   CardContent,
@@ -39,6 +40,7 @@ function Section({ title, description, children }) {
 
 export default function Components() {
   const [date, setDate] = useState(new Date());
+  const [pickedDate, setPickedDate] = useState();
   const [clicks, setClicks] = useState(0);
   const [showDismissible, setShowDismissible] = useState(true);
 
@@ -211,6 +213,25 @@ export default function Components() {
               {date ? date.toLocaleDateString() : "none"}
             </span>
           </div>
+        </div>
+      </Section>
+
+      <Section
+        title="Date Picker"
+        description="Popover + Calendar input for selecting a single date."
+      >
+        <div className="flex max-w-sm flex-col gap-4">
+          <DatePicker
+            value={pickedDate}
+            onChange={setPickedDate}
+            placeholder="Pick a date"
+          />
+          <p className="text-sm text-muted-foreground">
+            Selected:{" "}
+            <span className="font-medium text-foreground">
+              {pickedDate ? pickedDate.toLocaleDateString() : "none"}
+            </span>
+          </p>
         </div>
       </Section>
     </div>

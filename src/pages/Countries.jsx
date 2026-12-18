@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import * as Switch from "@radix-ui/react-switch";
+import { Switch } from "@/components/ui/switch";
 
 const CONTINENTS = [
   "Africa",
@@ -164,14 +164,11 @@ export default function Countries() {
               Is this a developed country?
             </p>
           </div>
-          <Switch.Root
+          <Switch
             id="is-developed"
             checked={isDeveloped}
             onCheckedChange={setIsDeveloped}
-            className="relative h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-muted transition-colors data-[state=checked]:bg-primary"
-          >
-            <Switch.Thumb className="block h-5 w-5 translate-x-0 rounded-full bg-background shadow-xs ring-0 transition-transform data-[state=checked]:translate-x-5" />
-          </Switch.Root>
+          />
         </div>
 
         <div>

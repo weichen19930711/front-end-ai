@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@radix-ui/react-tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/toast";
 
 export default function Home() {
   return (
@@ -23,19 +25,32 @@ export default function Home() {
         </Link>
         <TooltipProvider>
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Link
-                to="/about"
-                className="inline-flex h-11 items-center rounded-md border px-8 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
-              >
-                Learn More
-              </Link>
-            </TooltipTrigger>
+            <TooltipTrigger
+              render={
+                <Link
+                  to="/about"
+                  className="inline-flex h-11 items-center rounded-md border px-8 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  Learn More
+                </Link>
+              }
+            />
             <TooltipContent className="rounded-md bg-popover px-3 py-1.5 text-sm text-popover-foreground shadow-md">
               <p>Find out more about this project</p>
             </TooltipContent>
           </Tooltip>
         </TooltipProvider>
+        <Button
+          variant="outline"
+          onClick={() =>
+            toast.add({
+              title: "Hello!",
+              description: "The toast component is working.",
+            })
+          }
+        >
+          Show Toast
+        </Button>
       </div>
     </div>
   );

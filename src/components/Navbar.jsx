@@ -6,8 +6,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@radix-ui/react-dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useState } from "react";
 
 export default function Navbar() {
@@ -47,19 +47,21 @@ export default function Navbar() {
 
         <div className="flex items-center gap-4">
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button className="outline-hidden">
-                <Avatar className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
-                  <AvatarImage src="" alt="User" />
-                  <AvatarFallback className="flex h-full w-full items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
-                    JD
-                  </AvatarFallback>
-                </Avatar>
-              </button>
-            </DropdownMenuTrigger>
+            <DropdownMenuTrigger
+              render={
+                <button className="outline-hidden">
+                  <Avatar className="size-9 bg-primary text-sm font-medium text-primary-foreground">
+                    <AvatarImage src="" alt="User" />
+                    <AvatarFallback className="bg-primary text-primary-foreground">
+                      JD
+                    </AvatarFallback>
+                  </Avatar>
+                </button>
+              }
+            />
             <DropdownMenuContent
               align="end"
-              className="z-50 min-w-[180px] rounded-md border bg-popover p-1 shadow-md"
+              className="z-50 min-w-45 rounded-md border bg-popover p-1 shadow-md"
             >
               <DropdownMenuLabel className="px-2 py-1.5 text-sm font-semibold">
                 My Account
