@@ -21,7 +21,7 @@ export default function UserCountryBarChart() {
       }
       const stats = await res.json();
       setData(
-        stats.map((item) => ({ name: item.country, count: item.user_count }))
+        stats.map((item) => ({ name: item.country, count: item.user_count })),
       );
     } catch {
       setStatus({
@@ -61,7 +61,7 @@ export default function UserCountryBarChart() {
     // the wrapper scrolls horizontally when the chart exceeds the container.
     const innerWidth = Math.max(
       width - MARGIN.left - MARGIN.right,
-      data.length * MIN_BAR_SLOT
+      data.length * MIN_BAR_SLOT,
     );
     const svgWidth = innerWidth + MARGIN.left + MARGIN.right;
     const height = PLOT_HEIGHT + MARGIN.top + MARGIN.bottom;
@@ -84,18 +84,15 @@ export default function UserCountryBarChart() {
       .padding(0.2);
 
     const max = d3.max(data, (d) => d.count) || 0;
-    const y = d3
-      .scaleLinear()
-      .domain([0, max])
-      .nice()
-      .range([innerHeight, 0]);
+    const y = d3.scaleLinear().domain([0, max]).nice().range([innerHeight, 0]);
 
     g.append("g")
       .call(d3.axisLeft(y).ticks(5))
       .call((axis) => {
         axis.selectAll(".domain").style("stroke", "var(--color-border)");
         axis.selectAll(".tick line").style("stroke", "var(--color-border)");
-        axis.selectAll(".tick text")
+        axis
+          .selectAll(".tick text")
           .style("fill", "var(--color-foreground)")
           .style("font-size", "12px");
       });
@@ -106,7 +103,8 @@ export default function UserCountryBarChart() {
       .call((axis) => {
         axis.selectAll(".domain").style("stroke", "var(--color-border)");
         axis.selectAll(".tick line").style("stroke", "var(--color-border)");
-        axis.selectAll(".tick text")
+        axis
+          .selectAll(".tick text")
           .attr("transform", "rotate(-45)")
           .attr("text-anchor", "end")
           .style("fill", "var(--color-foreground)")

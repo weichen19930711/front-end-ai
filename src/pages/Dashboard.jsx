@@ -4,6 +4,11 @@ import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, D
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import UserCountryBarChart from "@/components/UserCountryBarChart";
+import UserCountryLineChart from "@/components/UserCountryLineChart";
+import UserCountryPieChart from "@/components/UserCountryPieChart";
+import UserBirthMonthBarChart from "@/components/UserBirthMonthBarChart";
+import UserBirthMonthLineChart from "@/components/UserBirthMonthLineChart";
+import UserContinentStackBarChart from "@/components/UserContinentStackBarChart";
 
 export default function Dashboard() {
   return (
@@ -41,6 +46,26 @@ export default function Dashboard() {
 
           <div className="mt-8">
             <UserCountryBarChart />
+          </div>
+
+          <div className="mt-8">
+            <UserCountryLineChart />
+          </div>
+
+          <div className="mt-8">
+            <UserCountryPieChart />
+          </div>
+
+          <div className="mt-8">
+            <UserBirthMonthBarChart />
+          </div>
+
+          <div className="mt-8">
+            <UserBirthMonthLineChart />
+          </div>
+
+          <div className="mt-8">
+            <UserContinentStackBarChart />
           </div>
         </TabsContent>
 
