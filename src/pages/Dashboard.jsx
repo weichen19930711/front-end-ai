@@ -3,91 +3,12 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-
-
-// import {
-//   Card,
-//   CardContent,
-//   CardDescription,
-//   // CardFooter,
-//   CardHeader,
-//   CardTitle,
-// } from "@/components/ui/card";
-
-// function TabsDemo() {
-//   return (
-//     <Tabs defaultValue="overview" className="w-100">
-//       <TabsList>
-//         <TabsTrigger value="overview">Overview</TabsTrigger>
-//         <TabsTrigger value="analytics">Analytics</TabsTrigger>
-//         <TabsTrigger value="reports">Reports</TabsTrigger>
-//         <TabsTrigger value="settings">Settings</TabsTrigger>
-//       </TabsList>
-//       <TabsContent value="overview">
-//         <Card>
-//           <CardHeader>
-//             <CardTitle>Overview</CardTitle>
-//             <CardDescription>
-//               View your key metrics and recent project activity. Track progress
-//               across all your active projects.
-//             </CardDescription>
-//           </CardHeader>
-//           <CardContent className="text-sm text-muted-foreground">
-//             You have 12 active projects and 3 pending tasks.
-//           </CardContent>
-//         </Card>
-//       </TabsContent>
-//       <TabsContent value="analytics">
-//         <Card>
-//           <CardHeader>
-//             <CardTitle>Analytics</CardTitle>
-//             <CardDescription>
-//               Track performance and user engagement metrics. Monitor trends and
-//               identify growth opportunities.
-//             </CardDescription>
-//           </CardHeader>
-//           <CardContent className="text-sm text-muted-foreground">
-//             Page views are up 25% compared to last month.
-//           </CardContent>
-//         </Card>
-//       </TabsContent>
-//       <TabsContent value="reports">
-//         <Card>
-//           <CardHeader>
-//             <CardTitle>Reports</CardTitle>
-//             <CardDescription>
-//               Generate and download your detailed reports. Export data in
-//               multiple formats for analysis.
-//             </CardDescription>
-//           </CardHeader>
-//           <CardContent className="text-sm text-muted-foreground">
-//             You have 5 reports ready and available to export.
-//           </CardContent>
-//         </Card>
-//       </TabsContent>
-//       <TabsContent value="settings">
-//         <Card>
-//           <CardHeader>
-//             <CardTitle>Settings</CardTitle>
-//             <CardDescription>
-//               Manage your account preferences and options. Customize your
-//               experience to fit your needs.
-//             </CardDescription>
-//           </CardHeader>
-//           <CardContent className="text-sm text-muted-foreground">
-//             Configure notifications, security, and themes.
-//           </CardContent>
-//         </Card>
-//       </TabsContent>
-//     </Tabs>
-//   )
-// }
+import UserCountryBarChart from "@/components/UserCountryBarChart";
 
 export default function Dashboard() {
   return (
     <div className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">
       <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-      {/* <TabsDemo /> */}
       <p className="mt-2 text-muted-foreground">
         Manage your settings and preferences.
       </p>
@@ -116,6 +37,10 @@ export default function Dashboard() {
                 <p className="mt-2 text-3xl font-bold">{stat.value}</p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-8">
+            <UserCountryBarChart />
           </div>
         </TabsContent>
 

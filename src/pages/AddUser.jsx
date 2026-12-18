@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useState } from "react";
-
+import { useCallback, useEffect, useRef, useState } from "react";
+import { UploadIcon } from "lucide-react";
+import { DatePicker } from "@/components/ui/date-picker";
+import dayjs from "dayjs";
 export default function AddUser() {
   const [username, setUsername] = useState("");
   const [gender, setGender] = useState("");
@@ -10,6 +12,8 @@ export default function AddUser() {
   const [users, setUsers] = useState([]);
   const [status, setStatus] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const fileInputRef = useRef(null);
 
   const loadUsers = useCallback(async () => {
     try {
@@ -43,6 +47,78 @@ export default function AddUser() {
     loadCountries();
   }, [loadUsers, loadCountries]);
 
+  async function handleBatchImport(event) {
+    const file = event.target.files?.[0];
+    // Reset so selecting the same file again still triggers a change.
+    event.target.value = "";
+    if (!file) return;
+
+    let items;
+    try {
+      const parsed = JSON.parse(await file.text());
+      items = Array.isArray(parsed) ? parsed : [parsed];
+    } catch {
+      setStatus({
+        type: "error",
+        message: "Import failed: file must be valid JSON (an array of users).",
+      });
+      return;
+    }
+
+    if (items.length === 0) {
+      setStatus({ type: "error", message: "Import failed: no users found." });
+      return;
+    }
+
+    setImporting(true);
+    setStatus(null);
+    let imported = 0;
+    const failures = [];
+
+    for (const [index, item] of items.entries()) {
+      const username = typeof item?.username === "string" ? item.username.trim() : "";
+      if (!username) {
+        failures.push(`#${index + 1}: missing username`);
+        continue;
+      }
+      try {
+        const res = await fetch("/api/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username,
+            gender: item.gender || null,
+            birth_month: item.birth_month || null,
+            hometown: item.hometown?.toString().trim() || null,
+            country_id: item.country_id != null ? Number(item.country_id) : null,
+          }),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          failures.push(`${username}: ${data.error || "failed"}`);
+        } else {
+          imported += 1;
+        }
+      } catch {
+        failures.push(`${username}: network error`);
+      }
+    }
+
+    setImporting(false);
+    await loadUsers();
+
+    if (failures.length > 0) {
+      const preview = failures.slice(0, 3).join("; ");
+      const more = failures.length > 3 ? ` (+${failures.length - 3} more)` : "";
+      setStatus({
+        type: "error",
+        message: `Imported ${imported} of ${items.length} users. ${preview}${more}`,
+      });
+    } else {
+      setStatus({ type: "success", message: `Imported ${imported} users.` });
+    }
+  }
+
   async function handleSubmit(event) {
     event.preventDefault();
     const trimmed = username.trim();
@@ -60,7 +136,7 @@ export default function AddUser() {
         body: JSON.stringify({
           username: trimmed,
           gender: gender || null,
-          birth_month: birthMonth || null,
+          birth_month: birthMonth ? `${dayjs(birthMonth).year()}-${dayjs(birthMonth).month() + 1}` : null,
           hometown: hometown.trim() || null,
           country_id: countryId ? Number(countryId) : null,
         }),
@@ -131,12 +207,17 @@ export default function AddUser() {
         <label htmlFor="birth-month" className="mt-4 block text-sm font-medium">
           Birth month
         </label>
-        <input
+        {/* <input
           id="birth-month"
           type="month"
           value={birthMonth}
           onChange={(event) => setBirthMonth(event.target.value)}
           className="mt-1.5 block w-full rounded-md border bg-transparent px-3 py-2 text-sm shadow-xs outline-hidden focus:ring-2 focus:ring-ring"
+        /> */}
+        <DatePicker
+          value={birthMonth}
+          onChange={setBirthMonth}
+          placeholder="Pick a date"
         />
 
         <label htmlFor="hometown" className="mt-4 block text-sm font-medium">
@@ -171,9 +252,7 @@ export default function AddUser() {
         {status && (
           <p
             className={`mt-4 text-sm ${
-              status.type === "success"
-                ? "text-primary"
-                : "text-destructive"
+              status.type === "success" ? "text-primary" : "text-destructive"
             }`}
             role="status"
           >
@@ -181,21 +260,45 @@ export default function AddUser() {
           </p>
         )}
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="mt-6 inline-flex h-10 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:opacity-50"
-        >
-          {submitting ? "Adding…" : "Add User"}
-        </button>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            type="submit"
+            disabled={submitting}
+            className="inline-flex h-10 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 disabled:opacity-50"
+          >
+            {submitting ? "Adding…" : "Add User"}
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".json,application/json"
+            className="hidden"
+            onChange={handleBatchImport}
+          />
+          <button
+            type="button"
+            disabled={importing}
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex h-10 items-center gap-2 rounded-md border px-6 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground disabled:opacity-50"
+          >
+            <UploadIcon className="size-4" />
+            {importing ? "Importing…" : "Batch Import Users"}
+          </button>
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          Batch import accepts a JSON file containing an array of user objects
+          (e.g.{" "}
+          <code className="rounded bg-muted px-1 py-0.5">
+            {'[{"username": "alice", "gender": "female"}]'}
+          </code>
+          ).
+        </p>
       </form>
 
       <div className="mt-8">
         <h2 className="text-lg font-semibold">Users</h2>
         {users.length === 0 ? (
-          <p className="mt-2 text-sm text-muted-foreground">
-            No users yet.
-          </p>
+          <p className="mt-2 text-sm text-muted-foreground">No users yet.</p>
         ) : (
           <ul className="mt-4 divide-y rounded-lg border bg-card text-card-foreground shadow-xs">
             {users.map((user) => (
